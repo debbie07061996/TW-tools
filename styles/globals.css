@@ -1,9 +1,11 @@
 @import "tailwindcss";
 
-:root {
+/* ── Light mode ── */
+:root, [data-theme="light"] {
   --bg: #FAF7F2;
   --bg-sidebar: #F2EAD9;
   --card: #FFFFFF;
+  --card-hover: #FDFAF6;
   --border: #E5D9C8;
   --text: #3D3028;
   --text-mid: #7A6858;
@@ -17,37 +19,105 @@
   --blue: #8A9BAA;
   --blue-light: #E8EEF3;
   --shadow: rgba(100, 75, 55, 0.08);
-  --shadow-md: rgba(100, 75, 55, 0.14);
+  --shadow-md: rgba(100, 75, 55, 0.15);
+  --shadow-lg: rgba(100, 75, 55, 0.22);
+  --glass: rgba(255,255,255,0.65);
+}
+
+/* ── Dark mode ── */
+html.dark {
+  --bg: #1C1917;
+  --bg-sidebar: #231F1C;
+  --card: #2C2723;
+  --card-hover: #332E29;
+  --border: #3D3530;
+  --text: #EDE8E1;
+  --text-mid: #A89890;
+  --text-light: #6B5F58;
+  --green: #8FAA8C;
+  --green-dark: #6D8B6A;
+  --green-light: #1E2D1C;
+  --warm: #C47A5A;
+  --warm-dark: #A85E42;
+  --warm-light: #2C1E18;
+  --blue: #8A9BAA;
+  --blue-light: #1A2530;
+  --shadow: rgba(0,0,0,0.25);
+  --shadow-md: rgba(0,0,0,0.4);
+  --shadow-lg: rgba(0,0,0,0.55);
+  --glass: rgba(44, 39, 35, 0.75);
 }
 
 body {
   background: var(--bg);
   color: var(--text);
   font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
-/* Warm scrollbar */
+/* Scrollbar */
 ::-webkit-scrollbar { width: 5px; height: 5px; }
-::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: var(--text-light); }
 
-/* Override indigo/blue tones in tool components */
-.text-indigo-700, .text-indigo-800, .text-indigo-900 { color: var(--text) !important; }
-.text-indigo-600 { color: var(--green) !important; }
+/* Focus ring */
+*:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+/* Tool component color overrides */
+.text-indigo-900, .text-indigo-800 { color: var(--text) !important; }
+.text-indigo-700, .text-indigo-600 { color: var(--green) !important; }
 .bg-indigo-50 { background: var(--green-light) !important; }
 .bg-indigo-600 { background: var(--green) !important; }
 .hover\:bg-indigo-700:hover { background: var(--green-dark) !important; }
 .border-indigo-100 { border-color: var(--border) !important; }
-.focus\:ring-indigo-500:focus { --tw-ring-color: var(--green) !important; }
+.focus\:ring-indigo-500:focus { box-shadow: 0 0 0 2px var(--green) !important; }
 
-/* Input focus */
+/* Input base */
+input, textarea, select {
+  background: var(--card);
+  color: var(--text);
+  border-color: var(--border);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
 input:focus, textarea:focus, select:focus {
   outline: none;
-  box-shadow: 0 0 0 2px rgba(125, 155, 122, 0.3);
+  box-shadow: 0 0 0 2.5px rgba(125,155,122,0.35);
   border-color: var(--green) !important;
+}
+
+/* Companion floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+@keyframes blink {
+  0%, 90%, 100% { opacity: 1; }
+  95% { opacity: 0; }
+}
+@keyframes pulse-soft {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.companion-float {
+  animation: float 4s ease-in-out infinite;
+}
+.companion-blink {
+  animation: blink 5s ease-in-out infinite;
+}
+.pulse-soft {
+  animation: pulse-soft 3s ease-in-out infinite;
+}
+.spin-slow {
+  animation: spin-slow 8s linear infinite;
 }
